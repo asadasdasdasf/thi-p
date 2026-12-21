@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Quản lý xác nhận | Bá Lộc & Ngọc Linh</title><style>
+:root{--green:#293714;--cream:#fbf8f4;--rose:#93666d;--line:#e8ded6;--danger:#a93f3f}*{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#333;font:15px/1.55 Arial,sans-serif}.wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}.top{text-align:center;margin-bottom:24px}.eyebrow{letter-spacing:.18em;color:var(--rose);font-size:11px}.top h1{font:30px Georgia,serif;color:var(--green);margin:8px 0}.top p{color:#756d65}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #3b30230b}.login{max-width:520px;margin:26px auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input,.filters input,.filters select{padding:11px 14px;border:1px solid #c8c6bd;border-radius:10px;font-size:14px;background:#fff;color:#333}.row input{flex:1;min-width:220px;padding:14px;font-size:15px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.filters input{flex:1;min-width:220px}.btn{background:var(--green);color:#fff;border:0;border-radius:30px;padding:12px 20px;font-weight:600;cursor:pointer;font-size:14px}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#836168}.btn.del{background:#fff;color:var(--danger);border:1px solid #e5baba;padding:6px 12px;border-radius:18px;font-size:12px;font-weight:600}.btn.del:hover{background:#fdf2f2}.muted{color:#80776f;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats.sub{grid-template-columns:repeat(3,1fr);margin-top:12px}.stat{background:var(--cream);border-radius:14px;padding:16px}.stat strong{display:block;font:28px Georgia;color:var(--green)}.stat span{font-size:12px;color:#777}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:940px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}th{background:var(--cream);color:var(--green)}td.message{white-space:pre-wrap;min-width:240px}.hidden{display:none!important}.status{margin-top:12px;color:#6c6158}.actions{display:flex;gap:10px;flex-wrap:wrap}.warning{font-size:12px;color:#81766f}.badge-dup{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:10px;background:#fff0d6;color:#995c00;font-size:11px;font-weight:600}tr.dup-row{background:#fffcf5}@media(max-width:650px){.stats,.stats.sub{grid-template-columns:repeat(2,1fr)}.top h1{font-size:25px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="eyebrow">BÁ LỘC & NGỌC LINH · 10 & 11.01.2027</div><h1>Quản lý xác nhận tham dự</h1><p>Danh sách khách mời, lựa chọn tham dự và lời chúc gửi về gia đình.</p></header>
+<section class="card login" id="login"><h2 style="font:21px Georgia;color:var(--green);margin-top:0">Đăng nhập quản trị</h2><div class="row"><input id="adminToken" type="password" placeholder="Nhập mã quản trị" autocomplete="current-password"><button class="btn" id="loginBtn" onclick="loadData()">Xem dữ liệu</button></div><div id="loginStatus" class="status" aria-live="polite">Dữ liệu chỉ dành cho gia đình. Mã quản trị không được chia sẻ cho khách mời.</div></section>
+<section id="dashboard" class="hidden">
+ <div class="card">
+  <div class="stats">
+   <div class="stat"><strong id="total">0</strong><span>Tổng xác nhận</span></div>
+   <div class="stat"><strong id="yes">0</strong><span>Sẽ tham dự</span></div>
+   <div class="stat"><strong id="no">0</strong><span>Không tham dự</span></div>
+   <div class="stat"><strong id="later">0</strong><span>Xác nhận sau</span></div>
+  </div>
+  <div class="stats sub">
+   <div class="stat"><strong id="evtBride">0</strong><span>Dự tiệc nhà gái (10/01/2027)</span></div>
+   <div class="stat"><strong id="evtGroom">0</strong><span>Dự tiệc nhà trai (11/01/2027)</span></div>
+   <div class="stat"><strong id="evtBoth">0</strong><span>Dự cả hai buổi</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="actions">
+   <button class="btn" onclick="exportExcel()">Tải Excel tổng hợp</button>
+   <button class="btn secondary" onclick="loadData()">Làm mới dữ liệu</button>
+   <button class="btn secondary" onclick="logout()">Đăng xuất</button>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="/Mau_tong_hop_dang_ky_va_loi_chuc_Ba_Loc_Ngoc_Linh.xlsx" download>Tải file Excel mẫu</a>
+  </div>
+  <p id="lastUpdated" class="muted"></p>
+  <p class="warning">Excel xuất ra gồm 3 trang tính: Tổng quan, Đăng ký và Lời chúc. Dùng nút <strong>Xóa</strong> ở từng dòng để dọn dữ liệu kiểm thử hoặc bản ghi trùng.</p>
+ </div>
+ <div class="card">
+  <h2 style="font:21px Georgia;color:var(--green);margin-top:0">Danh sách đăng ký <span id="filterCount" class="muted" style="font-weight:400"></span></h2>
+  <div class="filters">
+   <input id="searchInput" type="search" placeholder="Tìm theo họ tên, mối quan hệ, lời chúc…" oninput="render()">
+   <select id="eventFilter" onchange="render()">
+    <option value="">Tất cả buổi tiệc</option>
+    <option value="Cả hai buổi">Cả hai buổi</option>
+    <option value="Tiệc nhà gái">Tiệc nhà gái</option>
+    <option value="Tiệc nhà trai">Tiệc nhà trai</option>
+    <option value="Chưa xác định">Chưa xác định</option>
+   </select>
+   <select id="attendanceFilter" onchange="render()">
+    <option value="">Tất cả trạng thái</option>
+    <option value="Có, tôi sẽ tham dự">Có, tôi sẽ tham dự</option>
+    <option value="Rất tiếc, tôi không thể tham dự">Không thể tham dự</option>
+    <option value="Tôi sẽ xác nhận sau">Xác nhận sau</option>
+   </select>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Họ tên</th><th>Mối quan hệ</th><th>Buổi tiệc</th><th>Xác nhận</th><th>Lời chúc</th><th>Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="empty" class="muted hidden" style="margin-top:12px">Chưa có bản ghi phù hợp.</div>
+ </div>
+</section></main>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script>
+let records=[];let adminToken='';
+const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
+async function loadData(){
+  const btn=document.getElementById('loginBtn');
+  const status=document.getElementById('loginStatus');
+  if(!adminToken) adminToken=document.getElementById('adminToken').value.trim();
+  if(!adminToken){status.textContent='Vui lòng nhập mã quản trị.';return;}
+  btn.disabled=true;status.textContent='Đang tải dữ liệu…';
+  try{
+    const res=await fetch('/api/rsvp',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});
+    const json=await res.json();
+    if(!res.ok)throw new Error(json.error||'Không thể tải dữ liệu.');
+    records=json.records||[];
+    render();
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+  }catch(e){
+    status.textContent=e.message;
+    adminToken='';
+  }finally{btn.disabled=false;}
+}
+async function deleteRecord(r,btn){
+  if(!confirm(`Bạn có chắc muốn xóa bản ghi của "${r.name}" không?\nThao tác này không thể hoàn tác.`)) return;
+  btn.disabled=true;btn.textContent='Đang xóa…';
+  try{
+    const q=r.pathname ? ('pathname='+encodeURIComponent(r.pathname)) : ('id='+encodeURIComponent(r.id||''));
+    const res=await fetch('/api/rsvp?'+q,{method:'DELETE',headers:{Authorization:'Bearer '+adminToken}});
+    const json=await res.json();
+    if(!res.ok)throw new Error(json.error||'Không thể xóa bản ghi.');
+    records=records.filter(x=>(r.pathname ? x.pathname!==r.pathname : x.id!==r.id));
+    render();
+  }catch(e){
+    alert(e.message);
+    btn.disabled=false;btn.textContent='Xóa';
+  }
+}
+function render(){
+  const yesList=records.filter(r=>r.attendance==='Có, tôi sẽ tham dự');
+  const no=records.filter(r=>r.attendance==='Rất tiếc, tôi không thể tham dự').length;
+  const later=records.filter(r=>r.attendance==='Tôi sẽ xác nhận sau').length;
+  document.getElementById('total').textContent=records.length;
+  document.getElementById('yes').textContent=yesList.length;
+  document.getElementById('no').textContent=no;
+  document.getElementById('later').textContent=later;
+  document.getElementById('evtBride').textContent=yesList.filter(r=>r.event==='Tiệc nhà gái'||r.event==='Cả hai buổi').length;
+  document.getElementById('evtGroom').textContent=yesList.filter(r=>r.event==='Tiệc nhà trai'||r.event==='Cả hai buổi').length;
+  document.getElementById('evtBoth').textContent=yesList.filter(r=>r.event==='Cả hai buổi').length;
+
+  const nameCounts={};
+  records.forEach(r=>{const k=norm(r.name);if(k)nameCounts[k]=(nameCounts[k]||0)+1;});
+
+  const q=norm(document.getElementById('searchInput').value);
+  const ev=document.getElementById('eventFilter').value;
+  const att=document.getElementById('attendanceFilter').value;
+  const filtered=records.filter(r=>{
+    if(ev && r.event!==ev) return false;
+    if(att && r.attendance!==att) return false;
+    if(q && !norm(`${r.name} ${r.relation} ${r.message} ${r.invitedTo}`).includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('filterCount').textContent=`(${filtered.length}/${records.length} bản ghi)`;
+  const tbody=document.getElementById('rows');
+  tbody.replaceChildren();
+  filtered.forEach(r=>{
+    const tr=document.createElement('tr');
+    const isDup=(nameCounts[norm(r.name)]||0)>1;
+    if(isDup) tr.className='dup-row';
+    const cells=[new Date(r.createdAt).toLocaleString('vi-VN'),r.name,r.relation,r.event,r.attendance,r.message];
+    cells.forEach((v,i)=>{
+      const td=document.createElement('td');
+      td.textContent=v||'';
+      if(i===1 && isDup){
+        const badge=document.createElement('span');
+        badge.className='badge-dup';
+        badge.textContent='Trùng tên';
+        td.appendChild(badge);
+      }
+      if(i===5)td.className='message';
+      tr.appendChild(td);
+    });
+    const tdAct=document.createElement('td');
+    const delBtn=document.createElement('button');
+    delBtn.className='btn del';
+    delBtn.type='button';
+    delBtn.textContent='Xóa';
+    delBtn.onclick=()=>deleteRecord(r,delBtn);
+    tdAct.appendChild(delBtn);
+    tr.appendChild(tdAct);
+    tbody.appendChild(tr);
+  });
+  document.getElementById('empty').classList.toggle('hidden',filtered.length>0);
+  document.getElementById('lastUpdated').textContent='Cập nhật lúc '+new Date().toLocaleString('vi-VN');
+}
+function exportExcel(){
+  if(!window.XLSX){alert('Không tải được thư viện Excel. Vui lòng kiểm tra Internet rồi thử lại.');return;}
+  const yesList=records.filter(r=>r.attendance==='Có, tôi sẽ tham dự');
+  const rows=records.map((r,i)=>({'STT':i+1,'Thời gian gửi':new Date(r.createdAt).toLocaleString('vi-VN'),'Tên khách mời':r.name,'Mối quan hệ':r.relation,'Buổi tiệc':r.event,'Xác nhận tham dự':r.attendance,'Lời chúc':r.message,'Tên trên thiệp':r.invitedTo,'Link thiệp':r.invitationUrl}));
+  const wishes=records.filter(r=>r.message&&r.message.trim()).map((r,i)=>({'STT':i+1,'Thời gian gửi':new Date(r.createdAt).toLocaleString('vi-VN'),'Tên khách mời':r.name,'Mối quan hệ':r.relation,'Lời chúc':r.message}));
+  const summary=[
+    ['TỔNG HỢP XÁC NHẬN & LỜI CHÚC — BÁ LỘC & NGỌC LINH'],
+    ['Thời điểm xuất',new Date().toLocaleString('vi-VN')],
+    [],
+    ['Chỉ tiêu','Số lượng'],
+    ['Tổng xác nhận',records.length],
+    ['Sẽ tham dự',yesList.length],
+    ['Không tham dự',records.filter(r=>r.attendance==='Rất tiếc, tôi không thể tham dự').length],
+    ['Xác nhận sau',records.filter(r=>r.attendance==='Tôi sẽ xác nhận sau').length],
+    ['Dự tiệc nhà gái (10/01/2027 - gồm cả hai buổi)',yesList.filter(r=>r.event==='Tiệc nhà gái'||r.event==='Cả hai buổi').length],
+    ['Dự tiệc nhà trai (11/01/2027 - gồm cả hai buổi)',yesList.filter(r=>r.event==='Tiệc nhà trai'||r.event==='Cả hai buổi').length],
+    ['Dự cả hai buổi',yesList.filter(r=>r.event==='Cả hai buổi').length],
+    ['Có lời chúc',wishes.length]
+  ];
+  const wb=XLSX.utils.book_new();
+  const ws1=XLSX.utils.aoa_to_sheet(summary);ws1['!cols']=[{wch:44},{wch:24}];XLSX.utils.book_append_sheet(wb,ws1,'Tổng quan');
+  const ws2=XLSX.utils.json_to_sheet(rows,{header:['STT','Thời gian gửi','Tên khách mời','Mối quan hệ','Buổi tiệc','Xác nhận tham dự','Lời chúc','Tên trên thiệp','Link thiệp']});ws2['!cols']=[{wch:7},{wch:22},{wch:24},{wch:22},{wch:18},{wch:30},{wch:60},{wch:24},{wch:48}];XLSX.utils.book_append_sheet(wb,ws2,'Đăng ký');
+  const ws3=XLSX.utils.json_to_sheet(wishes,{header:['STT','Thời gian gửi','Tên khách mời','Mối quan hệ','Lời chúc']});ws3['!cols']=[{wch:7},{wch:22},{wch:24},{wch:22},{wch:70}];XLSX.utils.book_append_sheet(wb,ws3,'Lời chúc');
+  const d=new Date().toISOString().slice(0,10);
+  XLSX.writeFile(wb,'Tong_hop_dang_ky_loi_chuc_'+d+'.xlsx');
+}
+function logout(){records=[];adminToken='';document.getElementById('adminToken').value='';document.getElementById('dashboard').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('loginStatus').textContent='Đã đăng xuất.';}
+document.getElementById('adminToken').addEventListener('keydown',e=>{if(e.key==='Enter')loadData();});
+</script></body></html>

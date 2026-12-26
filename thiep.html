@@ -188,7 +188,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
 <div id="heartLayer" aria-hidden="true"></div>
 
 <div class="topbar"></div>
-<nav><a href="#save">Save the date</a><a href="#couple">Cô dâu & chú rể</a><a href="#event">Sự kiện cưới</a><a href="#gallery">Album</a><a href="#rsvp">Xác nhận</a><a href="./loichuc.html">Lời chúc</a></nav>
+<nav><a href="#save">Save the date</a><a href="#couple">Cô dâu & chú rể</a><a href="#event">Sự kiện cưới</a><a href="#gallery">Album</a><a href="#rsvp">Xác nhận</a><a href="./tong-hop-loi-chuc.html">Lời chúc</a></nav>
 <header class="hero">
   <div class="hero-inner">
     <div class="kicker">Together with our families · Trân trọng kính mời</div>
@@ -225,7 +225,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
    <article class="event-card">
     <div class="event-family">NHÀ TRAI</div><div class="script">The Wedding Day</div><h3>LỄ THÀNH HÔN</h3>
     <div class="event-clock"><span>10:00</span><small>THỨ HAI</small></div><div class="event-date">11 . 01 . 2027</div>
-    <div class="event-place">Tức ngày mùng 4 tháng 12 năm Bính Ngọ<br><strong>TẠI TƯ GIA NHÀ TRAI</strong><br>Bãi tập kết hàng (Linh Lộc) – Co Me cũ<br>Xã Trung Sơn, tỉnh Thanh Hóa</div>
+    <div class="event-place">Tức ngày mùng 4 tháng 12 năm Bính Ngọ<br><strong>TẠI TƯ GIA NHÀ TRAI</strong><br>Bãi tập kết hàng (Lĩnh Lộc) – Co Me cũ<br>Xã Trung Sơn, tỉnh Thanh Hóa</div>
     <a class="maplink" target="_blank" rel="noopener" href="https://maps.app.goo.gl/ZzXAQ4jH3A2VAkzd7">Xem bản đồ ↗</a>
    </article>
    <article class="event-card">
@@ -280,7 +280,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
    <button type="button" onclick="openGiftInfo('chú rể')">GỬI QUÀ MỪNG CƯỚI CHÚ RỂ</button>
   </div>
   <div style="text-align:center;margin-top:22px">
-   <a class="maplink" style="border-radius:36px;padding:13px 28px;background:#fffaf8" href="./loichuc.html">XEM SỔ LỜI CHÚC CỦA MỌI NGƯỜI ↗</a>
+   <a class="maplink" style="border-radius:36px;padding:13px 28px;background:#fffaf8" href="./tong-hop-loi-chuc.html">XEM SỔ LỜI CHÚC CỦA MỌI NGƯỜI ↗</a>
   </div>
  </div>
 </section>
@@ -304,7 +304,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
  <div class="settings-actions"><button onclick="applyGuestName()">Xem trước</button><button class="secondary" onclick="copyGuestLink()">Sao chép link</button></div>
  <p id="guestLinkStatus" aria-live="polite"></p>
 </div>
-\n<div class="lightbox" id="lightbox" onclick="closePhoto()"><button aria-label="Đóng">×</button><img id="lightboxImg" alt="Ảnh cưới phóng to"></div>
+<div class="lightbox" id="lightbox" onclick="closePhoto()"><button aria-label="Đóng">×</button><img id="lightboxImg" alt="Ảnh cưới phóng to"></div>
 
 
 <script>
@@ -456,7 +456,8 @@ async function sendRsvp(event){
     const response=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||'Không thể gửi xác nhận.');
-    status.innerHTML='Đã ghi nhận xác nhận và lời chúc của bạn. Cảm ơn bạn rất nhiều! <a href="./loichuc.html" style="color:#293714;font-weight:600;text-decoration:underline">Xem sổ lời chúc ↗</a>';
+    try{if(payload.message){const k='wedding_guest_wishes_v1';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.unshift({name:payload.name,relation:payload.relation,message:payload.message,createdAt:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(arr.slice(0,200)));}}catch{}
+    status.innerHTML='Đã ghi nhận xác nhận và lời chúc của bạn. Cảm ơn bạn rất nhiều! <a href="./tong-hop-loi-chuc.html" style="color:#293714;font-weight:600;text-decoration:underline">Xem tổng hợp lời chúc ↗</a>';
     document.getElementById('rsvpMessage').value='';
     document.getElementById('rsvpAttendance').value='';
     document.getElementById('rsvpEvent').value='Cả hai buổi';

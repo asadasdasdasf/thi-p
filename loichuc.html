@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6f2">
+<meta name="description" content="Sổ lưu bút lời chúc gửi đến cô dâu Ngọc Linh & chú rể Bá Lộc — 10 & 11/01/2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sổ Lời Chúc | Bá Lộc & Ngọc Linh">
+<meta property="og:description" content="Nơi lưu giữ những lời chúc phúc yêu thương từ gia đình và bạn bè gửi đến Bá Lộc & Ngọc Linh.">
+<meta property="og:image" content="https://ba-loc-ngoc-linh.vercel.app/assets/image-01.webp">
+<title>Sổ Lời Chúc | Bá Lộc & Ngọc Linh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3c38;--wine:#945d64;--rose:#c28c91;--pale:#f8eeeb;--cream:#fbf8f4;--gold:#b69a72;--muted:#8f807b;--green:#293714}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,Arial,sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.topbar{height:5px;background:linear-gradient(90deg,#c9a77c,#e9d7c4,#b77c83)}
+.hero-mini{position:relative;padding:56px 20px 46px;text-align:center;background:
+  radial-gradient(circle at 12% 18%,rgba(218,170,169,.28),transparent 32%),
+  radial-gradient(circle at 88% 82%,rgba(195,160,125,.22),transparent 34%),
+  linear-gradient(135deg,#f7eeea 0%,#fffaf6 52%,#f1e4df 100%);
+  border-bottom:1px solid #ead8d2}
+.nav-back{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.pill-link{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:30px;border:1px solid #d9bfc0;background:rgba(255,255,255,.88);color:var(--wine);font:500 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.pill-link:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+.pill-link.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.pill-link.primary:hover{background:#405321;border-color:#405321}
+.eyebrow{color:var(--rose);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.hero-mini h1{font:clamp(34px,7.5vw,66px)/1.15 "Great Vibes",cursive;color:var(--wine);margin:14px 0 8px;white-space:nowrap}
+.hero-mini .sub{font:clamp(22px,3.6vw,34px) "Playfair Display",serif;font-weight:400;margin:0 0 12px;color:var(--ink)}
+.hero-mini p{max-width:620px;margin:0 auto;color:var(--muted);font:italic 15px/1.85 "Playfair Display",serif}
+.count-badge{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 22px;border-radius:999px;background:#fff;border:1px solid #e7d5cf;box-shadow:0 8px 24px rgba(110,80,80,.08);font:500 12px Montserrat;color:var(--green)}
+.count-badge strong{font:600 18px "Playfair Display",serif;color:var(--wine)}
+
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:34px 18px 72px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px}
+.search-box{flex:1;min-width:220px;padding:13px 18px;border:1px solid #dcc8c2;border-radius:30px;background:#fff;font:14px Montserrat;color:var(--ink);outline:none}
+.search-box:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(148,93,100,.12)}
+.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--wine);color:#fff;font:500 11px Montserrat;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:#7d4b52;transform:translateY(-1px)}
+.btn.green{background:var(--green)}
+.btn.green:hover{background:#405321}
+.btn.ghost{background:#fff;color:var(--wine);border:1px solid #d9bfc0}
+.btn.ghost:hover{background:var(--pale)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+.compose-card{display:none;background:#fff;border:1px solid #ead8d2;border-radius:22px;padding:26px;margin-bottom:28px;box-shadow:0 16px 40px rgba(110,80,80,.08)}
+.compose-card.open{display:block}
+.compose-card h2{font:24px "Playfair Display",serif;color:var(--wine);margin:0 0 6px;font-weight:400}
+.compose-card .hint{font:italic 13px "Playfair Display",serif;color:var(--muted);margin:0 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compose-card label{display:block;font-size:10px;letter-spacing:.14em;color:#776c62;font-weight:600;margin:12px 0 6px}
+.compose-card input,.compose-card textarea{width:100%;border:1px solid #d7c7c1;border-radius:16px;padding:13px 16px;font:14px "Playfair Display",serif;color:var(--ink);background:#fffdfb;outline:none}
+.compose-card textarea{min-height:96px;resize:vertical}
+.compose-card input:focus,.compose-card textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(41,55,20,.1)}
+.trap-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.form-status{font:italic 13px "Playfair Display",serif;color:var(--wine);margin:0}
+
+.wishes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wish-card{position:relative;background:#fff;border:1px solid #ecdcd6;border-radius:20px;padding:24px 24px 20px;box-shadow:0 12px 32px rgba(110,80,80,.07);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.wish-card:hover{transform:translateY(-2px)}
+.wish-quote{position:absolute;top:12px;right:18px;font:56px/1 "Playfair Display",serif;color:#f0ddd8;pointer-events:none;user-select:none}
+.wish-text{position:relative;margin:0 0 18px;font:italic 15px/1.85 "Playfair Display",serif;color:#4a3c38;white-space:pre-wrap;word-break:break-word}
+.wish-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed #ead8d2}
+.wish-author{font:600 14px Montserrat;color:var(--green)}
+.wish-relation{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--wine);font:500 11px Montserrat}
+.wish-time{font-size:11px;color:var(--muted);white-space:nowrap}
+
+.state-box{text-align:center;padding:48px 20px;background:#fff;border:1px solid #ecdcd6;border-radius:20px;color:var(--muted);font:italic 15px/1.8 "Playfair Display",serif}
+footer{text-align:center;padding:28px 15px;background:#76545a;color:#fff;font-size:9px;letter-spacing:.22em}
+
+#flowerLayer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.falling-petal{position:absolute;top:-35px;left:var(--left);font-size:var(--size);color:var(--tone);opacity:0;animation:petalDrift var(--duration) linear forwards;will-change:transform,opacity}
+@keyframes petalDrift{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}10%{opacity:.55}55%{transform:translate3d(var(--drift),52vh,0) rotate(220deg);opacity:.5}100%{transform:translate3d(calc(var(--drift)*-.25),112vh,0) rotate(520deg);opacity:0}}
+
+@media(max-width:720px){
+  .wishes-grid,.form-grid{grid-template-columns:1fr}
+  .hero-mini{padding:38px 14px 34px}
+  .wish-card{padding:20px 18px 16px}
+}
+@media(prefers-reduced-motion:reduce){.falling-petal{display:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div id="flowerLayer" aria-hidden="true"></div>
+
+<header class="hero-mini">
+  <div class="nav-back">
+    <a class="pill-link" href="./thiep.html">← Quay lại thiệp cưới</a>
+    <a class="pill-link" href="./index.html">Tạo thiệp riêng</a>
+    <button type="button" class="pill-link primary" onclick="toggleCompose()">✎ Viết lời chúc ngay</button>
+  </div>
+  <div class="eyebrow">Wedding Guestbook · Sổ lưu bút</div>
+  <h1>Bá Lộc & Ngọc Linh</h1>
+  <h2 class="sub">Lời chúc từ gia đình & bạn bè</h2>
+  <p>Tất cả lời chúc gửi từ trang thiệp cưới đều được lưu giữ trân trọng tại đây. Cảm ơn những tình cảm ấm áp mà mọi người dành cho chúng mình!</p>
+  <div class="count-badge">♡ Hiện có <strong id="wishCount">0</strong> lời chúc gửi về</div>
+</header>
+
+<main>
+  <section class="compose-card" id="composeCard" aria-label="Gửi lời chúc nhanh">
+    <h2>Gửi lời chúc đến Bá Lộc & Ngọc Linh</h2>
+    <p class="hint">Lời chúc của bạn sẽ xuất hiện ngay trên sổ lưu bút này và được lưu vào hệ thống của gia đình.</p>
+    <form id="quickWishForm">
+      <div class="form-grid">
+        <div>
+          <label for="wName">TÊN CỦA BẠN *</label>
+          <input id="wName" type="text" maxlength="100" placeholder="Ví dụ: Anh Minh, Bạn Lan…" required>
+        </div>
+        <div>
+          <label for="wRelation">MỐI QUAN HỆ</label>
+          <input id="wRelation" type="text" maxlength="100" placeholder="Ví dụ: Bạn học, đồng nghiệp, người thân…">
+        </div>
+      </div>
+      <label for="wMessage">LỜI CHÚC PHÚC *</label>
+      <textarea id="wMessage" maxlength="600" placeholder="Chúc hai bạn trăm năm hạnh phúc…" required></textarea>
+      <div class="trap-field" aria-hidden="true"><input id="wWebsite" tabindex="-1" autocomplete="off"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn green" id="wSubmit">Gửi lời chúc ♡</button>
+        <button type="button" class="btn ghost" onclick="toggleCompose(false)">Đóng</button>
+        <p id="wStatus" class="form-status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <div class="toolbar">
+    <input id="searchWish" class="search-box" type="search" placeholder="Tìm lời chúc theo tên khách hoặc nội dung…" oninput="renderWishes()">
+    <button type="button" class="btn ghost" id="refreshBtn" onclick="loadWishes()">↻ Làm mới</button>
+  </div>
+
+  <div id="stateBox" class="state-box">Đang tải những lời chúc yêu thương…</div>
+  <div id="wishesGrid" class="wishes-grid"></div>
+</main>
+
+<footer>WITH LOVE · BÁ LỘC & NGỌC LINH · 10 — 01 — 2027 & 11 — 01 — 2027</footer>
+
+<script>
+let allWishes = [];
+const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+function toggleCompose(force) {
+  const card = document.getElementById('composeCard');
+  const shouldOpen = typeof force === 'boolean' ? force : !card.classList.contains('open');
+  card.classList.toggle('open', shouldOpen);
+  if (shouldOpen) document.getElementById('wName').focus();
+}
+
+async function loadWishes() {
+  const stateBox = document.getElementById('stateBox');
+  const grid = document.getElementById('wishesGrid');
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  if (allWishes.length === 0) {
+    stateBox.style.display = 'block';
+    stateBox.textContent = 'Đang tải những lời chúc yêu thương…';
+  }
+  try {
+    const res = await fetch('/api/rsvp?mode=wishes', { cache: 'no-store' });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || 'Chưa tải được danh sách lời chúc.');
+    allWishes = Array.isArray(json.wishes) ? json.wishes : [];
+    document.getElementById('wishCount').textContent = allWishes.length;
+    renderWishes();
+  } catch (err) {
+    grid.replaceChildren();
+    stateBox.style.display = 'block';
+    stateBox.textContent = err.message || 'Không kết nối được máy chủ. Vui lòng thử lại sau.';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderWishes() {
+  const q = norm(document.getElementById('searchWish').value);
+  const filtered = allWishes.filter(w => !q || norm(`${w.name} ${w.relation} ${w.message}`).includes(q));
+  const grid = document.getElementById('wishesGrid');
+  const stateBox = document.getElementById('stateBox');
+  grid.replaceChildren();
+
+  if (filtered.length === 0) {
+    stateBox.style.display = 'block';
+    stateBox.textContent = allWishes.length === 0
+      ? 'Chưa có lời chúc nào được gửi về. Hãy là người đầu tiên gửi lời chúc đến Bá Lộc & Ngọc Linh nhé!'
+      : 'Không tìm thấy lời chúc phù hợp với từ khóa của bạn.';
+    return;
+  }
+
+  stateBox.style.display = 'none';
+  filtered.forEach(w => {
+    const card = document.createElement('article');
+    card.className = 'wish-card';
+
+    const quote = document.createElement('span');
+    quote.className = 'wish-quote';
+    quote.textContent = '“';
+
+    const text = document.createElement('p');
+    text.className = 'wish-text';
+    text.textContent = w.message;
+
+    const meta = document.createElement('div');
+    meta.className = 'wish-meta';
+
+    const left = document.createElement('div');
+    const author = document.createElement('div');
+    author.className = 'wish-author';
+    author.textContent = w.name || 'Khách mời';
+    left.appendChild(author);
+
+    if (w.relation && w.relation !== 'Chưa cung cấp') {
+      const rel = document.createElement('span');
+      rel.className = 'wish-relation';
+      rel.textContent = w.relation;
+      left.appendChild(rel);
+    }
+
+    const time = document.createElement('div');
+    time.className = 'wish-time';
+    time.textContent = w.createdAt ? new Date(w.createdAt).toLocaleString('vi-VN', {
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    }) : '';
+
+    meta.append(left, time);
+    card.append(quote, text, meta);
+    grid.appendChild(card);
+  });
+}
+
+async function submitQuickWish(e) {
+  e.preventDefault();
+  const status = document.getElementById('wStatus');
+  const btn = document.getElementById('wSubmit');
+  const payload = {
+    name: document.getElementById('wName').value.trim(),
+    relation: document.getElementById('wRelation').value.trim(),
+    message: document.getElementById('wMessage').value.trim(),
+    attendance: 'Gửi lời chúc',
+    event: 'Chưa xác định',
+    invitedTo: '',
+    invitationUrl: window.location.href,
+    website: document.getElementById('wWebsite').value
+  };
+  if (!payload.name || !payload.message) {
+    status.textContent = 'Vui lòng điền tên và lời chúc.';
+    return;
+  }
+  btn.disabled = true;
+  status.textContent = 'Đang gửi lời chúc…';
+  try {
+    const res = await fetch('/api/rsvp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || 'Không gửi được lời chúc.');
+    status.textContent = 'Đã gửi lời chúc thành công! Cảm ơn bạn rất nhiều ♡';
+    document.getElementById('wMessage').value = '';
+    await loadWishes();
+  } catch (err) {
+    status.textContent = err.message || 'Chưa gửi được lời chúc. Vui lòng thử lại.';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function releaseFlower() {
+  const layer = document.getElementById('flowerLayer');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (layer.childElementCount > 14) return;
+  const flower = document.createElement('span');
+  flower.className = 'falling-petal';
+  flower.textContent = ['✿', '❀', '❁', '♡'][Math.floor(Math.random() * 4)];
+  flower.style.setProperty('--left', (Math.random() * 100) + 'vw');
+  flower.style.setProperty('--size', (12 + Math.random() * 14) + 'px');
+  flower.style.setProperty('--duration', (9 + Math.random() * 7) + 's');
+  flower.style.setProperty('--drift', (-70 + Math.random() * 140) + 'px');
+  flower.style.setProperty('--tone', ['#c98f9a', '#e2b9b7', '#d9c0a0', '#f0d6d2'][Math.floor(Math.random() * 4)]);
+  layer.appendChild(flower);
+  setTimeout(() => flower.remove(), 17000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('quickWishForm').addEventListener('submit', submitQuickWish);
+  const preName = new URLSearchParams(window.location.search).get('to');
+  if (preName) document.getElementById('wName').value = preName.trim();
+  loadWishes();
+  for (let i = 0; i < 6; i++) setTimeout(releaseFlower, i * 360);
+  setInterval(releaseFlower, 1200);
+});
+</script>
+</body>
+</html>

@@ -22,12 +22,15 @@ nav{position:absolute;z-index:5;top:5px;left:0;width:100%;display:flex;justify-c
 nav a{text-decoration:none}
 .hero{min-height:760px;height:100svh;max-height:980px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:#bdb8b4}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,25,25,.35),rgba(35,25,25,.12) 45%,rgba(35,25,25,.55)),url("assets/image-01.webp") center 35%/cover no-repeat;filter:saturate(.8)}
-.hero-inner{position:relative;color:white;padding:80px 20px 45px;max-width:850px}
+.hero-inner{position:relative;color:white;padding:80px 16px 45px;max-width:1120px;width:100%}
 .kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase}
-.hero h1{font:clamp(62px,10vw,118px)/1.05 "Great Vibes",cursive;margin:22px 0 14px;text-shadow:0 3px 22px #46383a66}
+.hero h1{font:clamp(32px,8.2vw,96px)/1.12 "Great Vibes",cursive;margin:22px 0 14px;text-shadow:0 3px 22px #46383a66;white-space:nowrap}
 .hero .amp{color:#f3d9d4;font-size:.8em}
 .hero-sub{font:clamp(13px,2vw,17px) "Playfair Display",serif;letter-spacing:.18em;text-transform:uppercase}
 .hero-date{margin:34px auto 0;border-top:1px solid #ffffffa8;border-bottom:1px solid #ffffffa8;display:inline-block;padding:13px 28px;font-size:12px;letter-spacing:.22em}
+#guestGreeting{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:8px;margin:22px auto 0;padding:12px 26px;background:rgba(36,20,24,.55);border:1px solid rgba(255,220,130,.65);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.32);max-width:94vw}
+#guestGreeting .guest-prefix{font:italic clamp(15px,2.4vw,20px)/1.4 "Playfair Display",serif;color:#fff6e5;letter-spacing:.03em;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#guestGreeting .guest-name{font:700 clamp(22px,4.2vw,32px)/1.25 "Playfair Display",serif;color:#ffd86b;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .scroll{display:block;margin-top:50px;font-size:9px;letter-spacing:.3em;text-transform:uppercase}
 section{padding:92px 20px}.wrap{max-width:1080px;margin:auto}.eyebrow{text-align:center;color:var(--rose);font-size:10px;letter-spacing:.28em;text-transform:uppercase}.section-title{text-align:center;font:clamp(35px,5vw,54px) "Playfair Display",serif;font-weight:400;margin:12px 0 16px}.intro{text-align:center;max-width:650px;margin:0 auto;color:var(--muted);font:italic 15px/1.9 "Playfair Display",serif}
 .save{background:var(--pale);position:relative}.save:before,.save:after{content:"❀";position:absolute;color:#d7b8b4;font-size:90px;opacity:.22}.save:before{top:28px;left:5%}.save:after{bottom:20px;right:5%}
@@ -38,7 +41,7 @@ section{padding:92px 20px}.wrap{max-width:1080px;margin:auto}.eyebrow{text-align
 .event{background:linear-gradient(#f8eeebdd,#f8eeebdd),url("assets/image-02.webp") center/cover fixed}.event-card{max-width:760px;margin:42px auto 0;background:#fff;padding:44px 30px;text-align:center;box-shadow:0 18px 50px #6e50501a;border:1px solid #eadbd6}.event-card .script{font-size:36px;color:var(--wine)}.event-card h3{font:25px "Playfair Display",serif;margin:14px 0}.event-date{font:20px "Playfair Display",serif;color:var(--wine);margin:18px 0}.event-time{font-size:12px;letter-spacing:.2em}.event-place{font:italic 16px/1.9 "Playfair Display",serif;margin:20px auto 0}.maplink{display:inline-block;margin-top:22px;padding:12px 22px;border:1px solid var(--rose);color:var(--wine);font-size:10px;letter-spacing:.15em;text-decoration:none;text-transform:uppercase}
 .families{background:#fff}.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:850px;margin:45px auto 0}.family{padding:30px 20px;border:1px solid #eadbd6;text-align:center;background:#fdfaf8}.family h3{font:29px "Great Vibes",cursive;color:var(--wine);margin:0 0 18px}.family p{font-size:13px;line-height:2;margin:3px}.family .parent{font-weight:500;letter-spacing:.05em}.family .divider{color:var(--gold);margin:18px}
 .gallery{background:#f8eeeb}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:40px auto 0}.gallery-grid button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}.gallery-grid img{width:100%;height:330px;object-fit:cover;display:block;transition:transform .5s}.gallery-grid button:hover img{transform:scale(1.05)}
-.thanks{background:#fff;text-align:center}.thanks .script{font-size:58px;color:var(--wine);margin:12px 0}.thanks p{max-width:580px;margin:0 auto;color:var(--muted);font:italic 15px/1.9 "Playfair Display",serif}
+.thanks{background:#fff;text-align:center}.thanks .script{font-size:clamp(32px,8vw,58px);color:var(--wine);margin:12px 0;white-space:nowrap}.thanks p{max-width:580px;margin:0 auto;color:var(--muted);font:italic 15px/1.9 "Playfair Display",serif}
 footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-size:9px;letter-spacing:.22em}
 .music{position:fixed;z-index:10;right:18px;bottom:18px;border:0;border-radius:40px;padding:13px 18px;background:var(--wine);color:white;box-shadow:0 8px 25px #39242b44;font:11px Montserrat;letter-spacing:.05em;cursor:pointer}.music-panel{position:fixed;z-index:11;right:18px;bottom:75px;width:min(320px,calc(100vw - 36px));background:white;padding:12px;box-shadow:0 10px 40px #39242b33;display:none}.music-panel.open{display:block}.music-panel iframe{width:100%;aspect-ratio:16/9;border:0}.music-panel audio{width:100%;height:42px}.music-panel small{font-size:10px;color:var(--muted)}
 .lightbox{display:none;position:fixed;z-index:20;inset:0;background:#21191eeF;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:22px;background:none;border:0;color:white;font-size:36px;cursor:pointer}
@@ -63,7 +66,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
 .home-shell{position:relative;z-index:1;width:min(1060px,100%);min-height:min(690px,calc(100svh - 40px));display:grid;grid-template-columns:1.05fr .95fr;background:rgba(255,255,255,.82);border:1px solid #ead8d2;border-radius:8px;overflow:hidden;box-shadow:0 28px 90px rgba(97,61,64,.17)}
 .home-copy{padding:clamp(30px,5vw,66px);display:flex;flex-direction:column;justify-content:center}
 .home-kicker{font-size:9px;letter-spacing:.32em;color:#a8797e;text-transform:uppercase}
-.home-monogram{font:clamp(42px,6vw,68px)/1.1 "Great Vibes",cursive;color:#945d64;margin:20px 0 8px}
+.home-monogram{font:clamp(28px,4.1vw,48px)/1.15 "Great Vibes",cursive;color:#945d64;margin:20px 0 8px;white-space:nowrap}
 .home-heading{font:clamp(23px,3.5vw,36px)/1.25 "Playfair Display",serif;font-weight:400;color:#4a3c38;margin:0}
 .home-subtitle{font:italic 14px/1.8 "Playfair Display",serif;color:#887873;margin:16px 0 28px;max-width:440px}
 .home-date{display:flex;align-items:center;gap:12px;color:#a8797e;font-size:10px;letter-spacing:.18em;margin:0 0 28px}
@@ -87,7 +90,7 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
 .home-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 36%;filter:saturate(.84)}
 .home-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,29,31,.05),rgba(45,29,31,.06) 48%,rgba(45,29,31,.62))}
 .home-visual-caption{position:absolute;z-index:1;left:28px;right:28px;bottom:34px;text-align:center;color:white}
-.home-visual-caption .script{font:clamp(42px,5vw,64px) "Great Vibes",cursive;text-shadow:0 2px 14px #39252b55}
+.home-visual-caption .script{font:clamp(28px,4vw,46px) "Great Vibes",cursive;text-shadow:0 2px 14px #39252b55;white-space:nowrap}
 .home-visual-caption p{margin:9px 0 0;font-size:9px;letter-spacing:.25em;text-transform:uppercase}
 .home-seal{position:absolute;z-index:2;top:25px;right:25px;width:78px;height:78px;border:1px solid #ffffffa8;border-radius:50%;display:grid;place-items:center;color:white;text-align:center;font:9px/1.5 "Playfair Display",serif;letter-spacing:.1em}
 #homeAdminButton{position:fixed;z-index:15;left:18px;top:18px;border:1px solid #dfc7c2;background:rgba(255,250,247,.94);color:#865860;padding:11px 14px;font:9px Montserrat;letter-spacing:.12em;cursor:pointer;box-shadow:0 6px 20px #55343a18;display:none}
@@ -102,7 +105,8 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
  .home-visual{min-height:37svh;max-height:390px;order:1}
  .home-visual-caption{bottom:20px}
  .home-seal{width:62px;height:62px;top:14px;right:14px;font-size:8px}
- .home-monogram{margin:10px 0 5px}
+ .home-monogram{margin:10px 0 5px;font-size:clamp(28px,8vw,44px)}
+ .home-visual-caption .script{font-size:clamp(28px,8vw,44px)}
  .home-subtitle{margin:10px 0 20px}
  .home-date{margin-bottom:19px}
 }
@@ -184,12 +188,12 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
 <div id="heartLayer" aria-hidden="true"></div>
 
 <div class="topbar"></div>
-<nav><a href="#save">Save the date</a><a href="#couple">Cô dâu & chú rể</a><a href="#event">Sự kiện cưới</a><a href="#gallery">Album</a><a href="#rsvp">Xác nhận</a></nav>
+<nav><a href="#save">Save the date</a><a href="#couple">Cô dâu & chú rể</a><a href="#event">Sự kiện cưới</a><a href="#gallery">Album</a><a href="#rsvp">Xác nhận</a><a href="./loichuc.html">Lời chúc</a></nav>
 <header class="hero">
   <div class="hero-inner">
     <div class="kicker">Together with our families · Trân trọng kính mời</div>
     <h1>Bá Lộc <span class="amp">&</span> Ngọc Linh</h1>
-    <div class="hero-sub">The Wedding Celebration</div><div id="guestGreeting" style="margin-top:18px;font:italic 17px/1.6 \"Playfair Display\",serif;letter-spacing:.04em">Trân trọng kính mời bạn</div>
+    <div class="hero-sub">The Wedding Celebration</div><div id="guestGreeting"><span class="guest-prefix">Trân trọng kính mời</span><span class="guest-name">bạn</span></div>
     <div class="hero-date">11 · 01 · 2027 &nbsp; | &nbsp; 10:00 AM</div>
     <span class="scroll">Scroll to explore &nbsp; ↓</span>
   </div>
@@ -275,6 +279,9 @@ footer{text-align:center;padding:35px 15px;background:#76545a;color:#fff;font-si
    <button type="button" onclick="openGiftInfo('cô dâu')">GỬI QUÀ MỪNG CƯỚI CÔ DÂU</button>
    <button type="button" onclick="openGiftInfo('chú rể')">GỬI QUÀ MỪNG CƯỚI CHÚ RỂ</button>
   </div>
+  <div style="text-align:center;margin-top:22px">
+   <a class="maplink" style="border-radius:36px;padding:13px 28px;background:#fffaf8" href="./loichuc.html">XEM SỔ LỜI CHÚC CỦA MỌI NGƯỜI ↗</a>
+  </div>
  </div>
 </section>
 <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle" onclick="if(event.target===this)closeGiftInfo()">
@@ -307,7 +314,15 @@ function guestName(){
 function setGuestGreeting(){
   const name = guestName();
   const greeting = document.getElementById('guestGreeting');
-  if(greeting) greeting.textContent = name ? ('Trân trọng kính mời '+name) : 'Trân trọng kính mời bạn';
+  if(!greeting) return;
+  greeting.replaceChildren();
+  const prefix = document.createElement('span');
+  prefix.className = 'guest-prefix';
+  prefix.textContent = 'Trân trọng kính mời';
+  const guest = document.createElement('span');
+  guest.className = 'guest-name';
+  guest.textContent = name || 'bạn';
+  greeting.append(prefix, guest);
 }
 function showPhoto(index){
   const photos = document.querySelectorAll('.gallery-grid img');
@@ -441,7 +456,7 @@ async function sendRsvp(event){
     const response=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||'Không thể gửi xác nhận.');
-    status.textContent='Đã ghi nhận xác nhận và lời chúc của bạn. Cảm ơn bạn rất nhiều!';
+    status.innerHTML='Đã ghi nhận xác nhận và lời chúc của bạn. Cảm ơn bạn rất nhiều! <a href="./loichuc.html" style="color:#293714;font-weight:600;text-decoration:underline">Xem sổ lời chúc ↗</a>';
     document.getElementById('rsvpMessage').value='';
     document.getElementById('rsvpAttendance').value='';
     document.getElementById('rsvpEvent').value='Cả hai buổi';
